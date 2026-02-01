@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Achuzee ❤️ Achuz</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: #f5f5f5;
+        font-family: "Poppins", sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        flex-direction: column;
+        text-align: center;
+        color: #333;
+    }
+
+    .card {
+        background: white;
+        padding: 40px 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        max-width: 350px;
+        animation: fadeIn 1s ease-in-out;
+    }
+
+    .cat {
+        width: 120px;
+        margin: 0 auto 20px;
+        animation: softBounce 2.5s infinite ease-in-out;
+    }
+
+    @keyframes softBounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
+    }
+
+    .btn {
+        padding: 12px 25px;
+        background: #ff7eb3;
+        color: white;
+        border: none;
+        border-radius: 30px;
+        margin-top: 20px;
+        cursor: pointer;
+        font-size: 15px;
+        transition: 0.3s;
+    }
+
+    .btn:hover {
+        background: #ff619e;
+    }
+
+    #no {
+        margin-left: 10px;
+        background: #b1b1b1;
+    }
+
+    #no:hover {
+        transform: translateX(30px);
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(15px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .heart {
+        position: fixed;
+        bottom: -10px;
+        font-size: 20px;
+        animation: floatUp 4s linear infinite;
+        opacity: 0.6;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0) scale(1); }
+        100% { transform: translateY(-120vh) scale(1.4); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <img class="cat" src="https://cdn-icons-png.flaticon.com/512/2202/2202112.png">
+    <h2>Hey Achuz... 😺💗</h2>
+    <p>There’s a cute cat here, but not as cute as the moment I ask…</p>
+    <h3><b>Will you be my Valentine?</b></h3>
+
+    <button class="btn" onclick="yes()">Yes 💖</button>
+    <button class="btn" id="no" onclick="moveNo()">No 😿</button>
+</div>
+
+<script>
+function yes() {
+    alert("Yayyy!! Achuzee ❤️ Achuz forever 💗🐾");
+}
+
+function moveNo() {
+    const no = document.getElementById("no");
+    no.style.transform = "translateX(" + (Math.random()*150) + "px)";
+}
+
+// floating hearts
+setInterval(() => {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (20 + Math.random()*20) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 4000);
+}, 500);
+</script>
+
+</body>
+</html>
